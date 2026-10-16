@@ -28,7 +28,7 @@ void main() async {
     debugPrint("Bienvenue de retour, joueur : ${localUser['nickname']}");
     targetRoute = '/menu';
   }
-  runApp(ProviderScope(child: MyApp(initialRoute: '/dressing'))); // TEMP-VERIFY
+  runApp(ProviderScope(child: MyApp(initialRoute: targetRoute)));
 }
 
 class MyApp extends StatelessWidget {

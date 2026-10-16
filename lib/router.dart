@@ -8,7 +8,6 @@ import 'package:fashion_room_girls/presentation/competition/play_zone_screen.dar
 import 'package:fashion_room_girls/presentation/competition/result_zone_screen.dart';
 import 'package:fashion_room_girls/presentation/competition/join_competition_button.dart';
 import 'package:fashion_room_girls/presentation/competition/voting_zone_screen.dart';
-import 'package:fashion_room_girls/presentation/character_selection/character_selection_screen.dart';
 import 'package:fashion_room_girls/presentation/dressing/dressing_screen.dart';
 import 'package:fashion_room_girls/presentation/leaderboard/leaderboard_screen.dart';
 import 'package:fashion_room_girls/presentation/menu/menu_screen.dart';
@@ -20,14 +19,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'presentation/room_design/room_screen.dart';
 
 GoRouter createAppRouter(String initialRoute) {
+  const publicPaths = {'/', '/first', '/login', '/register'};
+
   return GoRouter(
     initialLocation: initialRoute,
     redirect: (context, state) async {
-      if (state.uri.path == '/menu') {
-        final prefs = await SharedPreferences.getInstance();
-        final uid = prefs.getString('user_uid');
-        if (uid == null) return '/first';
+      final location = state.matchedLocation;
+      final prefs = await SharedPreferences.getInstance();
+      final uid = prefs.getString('user_uid');
+
+      if (uid == null) {
+        return publicPaths.contains(location) ? null : '/first';
       }
+
+      if (location == '/login' || location == '/register') return '/menu';
+
       return null;
     },
     routes: [
@@ -40,7 +46,10 @@ GoRouter createAppRouter(String initialRoute) {
           return LobbyScreen(lobbyId: roomId);
         },
       ),
-      GoRoute(path: '/test', builder: (context, state) => JoinCompetitionButton()),
+      GoRoute(
+        path: '/test',
+        builder: (context, state) => JoinCompetitionButton(),
+      ),
       GoRoute(
         path: '/competition',
         builder: (context, state) {
@@ -52,8 +61,7 @@ GoRouter createAppRouter(String initialRoute) {
         path: '/play-zone',
         builder: (context, state) {
           final roomId = state.uri.queryParameters['roomId'] ?? '';
-          final currentUserId =
-              FirebaseAuth.instance.currentUser?.uid ?? '';
+          final currentUserId = FirebaseAuth.instance.currentUser?.uid ?? '';
           return PlayZoneScreen(roomId: roomId, currentUserId: currentUserId);
         },
       ),
@@ -80,10 +88,7 @@ GoRouter createAppRouter(String initialRoute) {
               state.uri.queryParameters['currentUserId'] ??
               FirebaseAuth.instance.currentUser?.uid ??
               '';
-          return VotingZoneScreen(
-            roomId: roomId,
-            currentUserId: currentUserId,
-          );
+          return VotingZoneScreen(roomId: roomId, currentUserId: currentUserId);
         },
       ),
       GoRoute(
@@ -94,8 +99,7 @@ GoRouter createAppRouter(String initialRoute) {
               state.uri.queryParameters['currentUserId'] ??
               FirebaseAuth.instance.currentUser?.uid ??
               '';
-          return ResultZoneScreen(
-              roomId: roomId, currentUserId: currentUserId);
+          return ResultZoneScreen(roomId: roomId, currentUserId: currentUserId);
         },
       ),
       GoRoute(path: '/menu', builder: (context, state) => const MenuScreen()),
