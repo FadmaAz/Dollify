@@ -1,4 +1,4 @@
-clearcle# Miscellaneous
+# Miscellaneous
 *.class
 *.log
 *.pyc
@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/analyze_result.txt
+/build_log.txt
 
 # Symbolication related
 app.*.symbols
