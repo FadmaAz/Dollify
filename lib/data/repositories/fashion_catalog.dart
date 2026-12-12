@@ -58,6 +58,39 @@ class FashionCatalog {
     topFactor: 0.26,
   );
 
+  // Flat-lay hoodie PNGs (chroma-keyed to transparent, tight-cropped). The
+  // render box is a fixed 0.44 W × 0.44 H rect and `BoxFit.contain` centres
+  // the art vertically, so each `topFactor` is tuned individually so the
+  // garment's collar lands at ~0.30 H (the doll's neckline) whatever the
+  // source art's aspect ratio is.
+  static const _hoodieRoseLayer = LayerSpec(
+    centerX: 0.5,
+    widthFactor: 0.44,
+    heightFactor: 0.44,
+    topFactor: 0.30,
+  );
+  static const _hoodieBlueLayer = LayerSpec(
+    centerX: 0.5,
+    widthFactor: 0.44,
+    heightFactor: 0.44,
+    topFactor: 0.2613,
+  );
+  static const _hoodieRedLayer = LayerSpec(
+    centerX: 0.5,
+    widthFactor: 0.44,
+    heightFactor: 0.44,
+    topFactor: 0.2272,
+  );
+
+  /// Long flat-lay coat — aligned with the neckline and allowed to cover the
+  /// waist/upper legs, unlike the shorter hoodie layers.
+  static const _trenchCoatLayer = LayerSpec(
+    centerX: 0.5,
+    widthFactor: 0.44,
+    heightFactor: 0.44,
+    topFactor: 0.30,
+  );
+
   /// Shoes (front-view flat-lay) — sits at the base of the character.
   static const _shoesLayer = LayerSpec(
     centerX: 0.5,
@@ -84,6 +117,12 @@ class FashionCatalog {
     // Tops
     'top_pink_hoodie',
     'oversized_sweater',
+    'hoodie_rose',
+    'hoodie_blue',
+    'hoodie_red',
+    'green_hoodie',
+    'trench_coat',
+    'black_bomber_jacket',
     // Bottoms
     'bottom_blue_jeans',
     // Shoes
@@ -227,6 +266,60 @@ class FashionCatalog {
       assetPath: 'assets/characters/clothes/shirts/top_pink_hoodie_fit.png',
       thumbPath: 'assets/characters/clothes/shirts/top_pink_hoodie.png',
       gender: 'girl',
+    ),
+    ClothingItem(
+      id: 'hoodie_rose',
+      name: 'Rose Hoodie',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/hoodie_rose.png',
+      thumbPath: 'assets/characters/clothes/shirts/hoodie_rose.png',
+      gender: 'all',
+      layer: _hoodieRoseLayer,
+    ),
+    ClothingItem(
+      id: 'hoodie_blue',
+      name: 'Blue Hoodie',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/hoodie_blue.png',
+      thumbPath: 'assets/characters/clothes/shirts/hoodie_blue.png',
+      gender: 'all',
+      layer: _hoodieBlueLayer,
+    ),
+    ClothingItem(
+      id: 'hoodie_red',
+      name: 'Red Hoodie',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/hoodie_red.png',
+      thumbPath: 'assets/characters/clothes/shirts/hoodie_red.png',
+      gender: 'all',
+      layer: _hoodieRedLayer,
+    ),
+    ClothingItem(
+      id: 'green_hoodie',
+      name: 'Green Striped Hoodie',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/green_hoodie.png',
+      thumbPath: 'assets/characters/clothes/shirts/green_hoodie.png',
+      gender: 'all',
+      layer: _hoodieRedLayer,
+    ),
+    ClothingItem(
+      id: 'trench_coat',
+      name: 'Trench Coat',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/trench_coat.png',
+      thumbPath: 'assets/characters/clothes/shirts/trench_coat.png',
+      gender: 'all',
+      layer: _trenchCoatLayer,
+    ),
+    ClothingItem(
+      id: 'black_bomber_jacket',
+      name: 'Black Bomber Jacket',
+      category: ClothingCategory.shirts,
+      assetPath: 'assets/characters/clothes/shirts/black_bomber_jacket.png',
+      thumbPath: 'assets/characters/clothes/shirts/black_bomber_jacket.png',
+      gender: 'all',
+      layer: _hoodieRedLayer,
     ),
 
     // ── Bottoms / pants ──────────────────────────────────────────────────────
